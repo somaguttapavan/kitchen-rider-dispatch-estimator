@@ -1,0 +1,215 @@
+{
+  "algorithm": "HistGradientBoostingRegressor (loss='quantile')",
+  "models": {
+    "prep_p50": {
+      "alpha": 0.5,
+      "mae": 3.2738,
+      "rmse": 4.3581,
+      "pinball_loss": 1.6369,
+      "coverage": 0.499,
+      "n_iter_": 137,
+      "target": "prep_time_minutes",
+      "features": [
+        "store_code",
+        "item_count",
+        "queue_depth_at_arrival",
+        "hour",
+        "day_of_week",
+        "is_peak",
+        "congestion_level",
+        "average_speed_kmh",
+        "travel_time_index",
+        "traffic_volume",
+        "incident_reports",
+        "road_capacity_utilization",
+        "parking_usage",
+        "weather_code",
+        "roadwork_flag",
+        "item_count_x_queue"
+      ]
+    },
+    "prep_p90": {
+      "alpha": 0.9,
+      "mae": 5.7819,
+      "rmse": 6.8208,
+      "pinball_loss": 0.8271,
+      "coverage": 0.8907,
+      "n_iter_": 211,
+      "target": "prep_time_minutes",
+      "features": [
+        "store_code",
+        "item_count",
+        "queue_depth_at_arrival",
+        "hour",
+        "day_of_week",
+        "is_peak",
+        "congestion_level",
+        "average_speed_kmh",
+        "travel_time_index",
+        "traffic_volume",
+        "incident_reports",
+        "road_capacity_utilization",
+        "parking_usage",
+        "weather_code",
+        "roadwork_flag",
+        "item_count_x_queue"
+      ]
+    },
+    "rider_eta_p50": {
+      "alpha": 0.5,
+      "mae": 2.5947,
+      "rmse": 3.5813,
+      "pinball_loss": 1.2974,
+      "coverage": 0.5017,
+      "n_iter_": 149,
+      "target": "rider_eta_minutes",
+      "features": [
+        "store_code",
+        "item_count",
+        "queue_depth_at_arrival",
+        "hour",
+        "day_of_week",
+        "is_peak",
+        "congestion_level",
+        "average_speed_kmh",
+        "travel_time_index",
+        "traffic_volume",
+        "incident_reports",
+        "road_capacity_utilization",
+        "parking_usage",
+        "weather_code",
+        "roadwork_flag",
+        "item_count_x_queue",
+        "rider_distance_km"
+      ]
+    },
+    "dispatch_p50": {
+      "alpha": 0.5,
+      "mae": 2.2316,
+      "rmse": 3.8671,
+      "pinball_loss": 1.1158,
+      "coverage": 0.631,
+      "n_iter_": 186,
+      "target": "dispatch_delay_optimal_min",
+      "features": [
+        "store_code",
+        "item_count",
+        "queue_depth_at_arrival",
+        "hour",
+        "day_of_week",
+        "is_peak",
+        "congestion_level",
+        "average_speed_kmh",
+        "travel_time_index",
+        "traffic_volume",
+        "incident_reports",
+        "road_capacity_utilization",
+        "parking_usage",
+        "weather_code",
+        "roadwork_flag",
+        "item_count_x_queue",
+        "rider_distance_km"
+      ]
+    },
+    "rider_eta_gps_p50": {
+      "alpha": 0.5,
+      "mae": 2.8989,
+      "rmse": 3.92,
+      "pinball_loss": 1.4494,
+      "coverage": 0.4976,
+      "n_iter_": 151,
+      "target": "rider_eta_minutes",
+      "features": [
+        "store_code",
+        "item_count",
+        "queue_depth_at_arrival",
+        "hour",
+        "day_of_week",
+        "is_peak",
+        "weather_code",
+        "roadwork_flag",
+        "rider_distance_km",
+        "gps_recent_speed_kmh",
+        "gps_eta_from_speed_min",
+        "gps_speed_std_kmh",
+        "gps_distance_to_store_km",
+        "gps_pings_last_5m",
+        "gps_heading_change_deg",
+        "gps_dwell_ratio"
+      ]
+    }
+  },
+  "baselines": {
+    "train_median_prep_mae": 5.297,
+    "item_count_rule_prep_mae": 9.1231
+  },
+  "business_impact_test_window": {
+    "baseline_on_time_pct": 65.97,
+    "ml_on_time_pct": 78.5,
+    "baseline_food_wait_min": 0.86,
+    "ml_food_wait_min": 0.83,
+    "baseline_rider_wait_min": 9.26,
+    "ml_rider_wait_min": 4.24,
+    "baseline_cancellation_pct": 2.29
+  },
+  "split": {
+    "strategy": "chronological by date, no shuffling",
+    "train_dates": [
+      "2022-01-01",
+      "2023-10-29"
+    ],
+    "validation_dates": [
+      "2023-10-29",
+      "2024-02-01"
+    ],
+    "test_dates": [
+      "2024-02-01",
+      "2024-08-09"
+    ],
+    "rows_train": 36961,
+    "rows_validation": 5267,
+    "rows_test": 10656
+  },
+  "dataset": {
+    "source": "Kaggle preethamgouda/banglore-city-traffic-dataset",
+    "local_copy": "C:\\Users\\DEll\\OneDrive\\Desktop\\kitchen\\data\\processed\\orders.csv",
+    "rows": 52884,
+    "sha256": "e09dc123e79d91cc8d3818762507d32ab8fbd4f6b10532854d8274696cdd96dd",
+    "orders_csv_sha256": "266888b2521a34b5d0ccee5bb787c8c120f42cd9f29d024fdac7a09fda121be1",
+    "date_min": "2022-01-01",
+    "date_max": "2024-08-09",
+    "stores": 8,
+    "gps_features": [
+      "gps_recent_speed_kmh",
+      "gps_eta_from_speed_min",
+      "gps_speed_std_kmh",
+      "gps_distance_to_store_km",
+      "gps_pings_last_5m",
+      "gps_heading_change_deg",
+      "gps_dwell_ratio"
+    ],
+    "gps_model_trained": true
+  },
+  "versions": {
+    "python": "3.12.7",
+    "scikit_learn": "1.7.2",
+    "pandas": "2.2.2",
+    "numpy": "2.5.4"
+  },
+  "seed": 42,
+  "trained_at_utc": "2026-11-18T11:11:54+00:00",
+  "packing_buffer_calibration": {
+    "default_min": 1.5,
+    "source": "models\\packing_buffer_calibration.csv",
+    "stores": 8,
+    "mean_recommended_min": 0.41,
+    "min_recommended_min": 0.25,
+    "max_recommended_min": 0.5
+  },
+  "monitoring": {
+    "latest_source": "recent_historical",
+    "latest_rows": 1709,
+    "max_psi": 0.0874,
+    "retrain_recommended": false
+  }
+}

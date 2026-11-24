@@ -1,0 +1,20 @@
+[theme]
+base = "dark"
+primaryColor = "#6366F1"
+backgroundColor = "#090D16"
+secondaryBackgroundColor = "#111827"
+textColor = "#F8FAFC"
+font = "sans serif"
+baseRadius = "0.65rem"
+showWidgetBorder = true
+showSidebarBorder = true
+paddingTop = "0.8rem"
+chartCategoricalColors = ["#10B981", "#6366F1", "#F59E0B", "#EF4444", "#8B5CF6", "#38BDF8"]
+chartSequentialColors = ["#1E1B4B", "#312E81", "#3730A3", "#4338CA", "#4F46E5", "#6366F1", "#818CF8", "#A5B4FC", "#C7D2FE", "#E0E7FF"]
+dataframeHeaderBackgroundColor = "#1E293B"
+dataframeBorderColor = "#334155"
+
+[theme.sidebar]
+backgroundColor = "#0D1422"
+secondaryBackgroundColor = "#111827"
+textColor = "#E2E8F0"
